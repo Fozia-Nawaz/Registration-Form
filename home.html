@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Validation Example</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 30px; }
+    input { padding: 8px; margin: 5px 0; width: 200px; }
+    button { padding: 8px 12px; margin-top: 10px; cursor: pointer; }
+    .error { color: red; }
+    .success { color: green; }
+  </style>
+</head>
+<body>
+
+  <h2>Sign Up Form</h2>
+
+  <form id="signupForm">
+    <input type="text" id="name" placeholder="Enter your name"><br>
+    <input type="email" id="email" placeholder="Enter your email"><br>
+    <button type="submit" id="submitBtn">Submit</button>
+  </form>
+
+  <p id="message"></p>
+
+  <script>
+
+    const form = document.getElementById("signupForm");
+    const nameInput = document.getElementById("name");
+    const emailInput = document.getElementById("email");
+    const message = document.getElementById("message");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault(); 
+
+      if (nameInput.value.trim() === "" || emailInput.value.trim() === "") {
+        message.textContent = " Please fill in all fields!";
+        message.className = "error";
+      } else if (!emailInput.value.includes("@")) {
+        message.textContent = " Please enter a valid email!";
+        message.className = "error";
+      } else {
+        message.textContent = " Form submitted successfully!";
+        message.className = "success";
+
+        nameInput.value = "";
+        emailInput.value = "";
+      }
+    });
+
+  </script>
+
+</body>
+</html>
